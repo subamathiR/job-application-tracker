@@ -9,7 +9,7 @@ const protect = (req, res, next) => {
   ) {
     try {
       token = req.headers.authorization.split(' ')[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'super_secret_jwt_key_job_application_tracker_2026');
+      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'default_fallback_jwt_secret_dev_only');
       req.user = { id: decoded.id };
       next();
     } catch (error) {

@@ -2,7 +2,7 @@ const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET || 'super_secret_jwt_key_job_application_tracker_2026', {
+  return jwt.sign({ id }, process.env.JWT_SECRET || 'default_fallback_jwt_secret_dev_only', {
     expiresIn: '30d'
   });
 };
