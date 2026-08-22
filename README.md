@@ -67,10 +67,10 @@ job-application-tracker/
 │   └── package.json
 │
 ├── server/                      # Express Backend REST API
-│   ├── config/                  # MongoDB Connection (db.js)
+│   ├── config/                  # MySQL Database Connection & Sequelize Config (db.js)
 │   ├── controllers/             # Auth, Application, & Dashboard Controllers
 │   ├── middleware/              # JWT Auth & Error Handling Middleware
-│   ├── models/                  # User & Application Mongoose Models
+│   ├── models/                  # User & Application Sequelize Models
 │   ├── routes/                  # Express Router Definitions (Auth, Applications, Dashboard, Seed)
 │   ├── server.js                # Server Entry Point
 │   ├── .env                     # Backend Environment Variables
@@ -88,7 +88,7 @@ job-application-tracker/
 ### Prerequisites
 - Node.js (v18 or higher)
 - npm (v9 or higher)
-- MongoDB (Running locally on `mongodb://127.0.0.1:27017` or a MongoDB Atlas URI)
+- MySQL Server (Running locally on `127.0.0.1:3306` via XAMPP, MySQL Workbench, or local service)
 
 ---
 

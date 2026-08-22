@@ -2,17 +2,16 @@ const errorHandler = (err, req, res, next) => {
   let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
   let message = err.message || 'Server Error';
 
-  // Handle Mongoose duplicate key error (e.g. duplicate email)
-  if (err.code === 11000) {
+  // Handle Sequelize unique constraint error (e.g. duplicate email)
+  if (err.name === 'SequelizeUniqueConstraintError') {
     statusCode = 400;
-    const field = Object.keys(err.keyValue)[0];
-    message = `An account with that ${field} already exists`;
+    message = err.errors ? err.errors.map(e => e.message).join(', ') : 'Duplicate entry error';
   }
 
-  // Handle Mongoose validation error
-  if (err.name === 'ValidationError') {
+  // Handle Sequelize validation error
+  if (err.name === 'SequelizeValidationError') {
     statusCode = 400;
-    message = Object.values(err.errors).map(val => val.message).join(', ');
+    message = err.errors ? err.errors.map(e => e.message).join(', ') : 'Validation error';
   }
 
   res.status(statusCode).json({
